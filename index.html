@@ -66,7 +66,7 @@
 </section>
 
 <section class="caps wrap" aria-label="What I work on">
-      <div><h3>Generative AI and LLMs</h3><p>RAG with hybrid retrieval (BM25, dense embeddings, knowledge graph), LLM agents with LangGraph and MCP tools, LLM evaluation, self-hosted inference with vLLM and llama.cpp, quantization, LoRA fine-tuning, knowledge distillation.</p><a href="projects/oge.html">See it in On-premise GenAI platform</a></div>
+      <div><h3>Generative AI and LLMs</h3><p>RAG with hybrid retrieval (BM25, dense embeddings, knowledge graph), LLM agents with LangChain, LangGraph and MCP tools, LLM evaluation, self-hosted inference with vLLM and llama.cpp, quantization, LoRA fine-tuning, knowledge distillation.</p><a href="projects/oge.html">See it in On-premise GenAI platform</a></div>
       <div><h3>Machine learning and computer vision</h3><p>PyTorch, Hugging Face, scikit-learn. Object detection and multi-object tracking, Vision Transformers and CNNs, tiny-object detection, model compression, rigorous evaluation with cross-validation and bootstrap intervals.</p><a href="projects/spermnet.html">See it in SpermNet</a></div>
       <div><h3>Data engineering and analytics</h3><p>Python, SQL, pandas, ETL with Talend, data warehousing and OLAP, PostgreSQL and MySQL, data validation, statistical testing, data-integration architecture (master data, event streaming, APIs).</p><a href="#sonelgaz">See it in the Sonelgaz internship</a></div>
       <div><h3>MLOps and deployment</h3><p>Docker and Docker Compose, CI/CD with GitHub Actions and Jenkins, ONNX Runtime on CPU and mobile, FastAPI services, GPU capacity planning, air-gapped and on-premise deployment.</p><a href="projects/trashgo.html">See it in TrashGo, on-device</a></div>
@@ -138,7 +138,7 @@
       </div>
     </li>
     <li id="algerie-telecom">
-      <p class="when">Sept. – Oct. 2025</p>
+      <p class="when">Aug. – Sept. 2025<span>2 months</span></p>
       <div>
         <div class="entry-head"><span class="logo"><img src="img/logos/algerie-telecom.webp" width="160" height="160" alt="Algérie Télécom"></span><div><h3>Intern, network operations and support systems (OSS/BSS)</h3><p class="org">Algérie Télécom, Access Network Maintenance Centre (CMRA), Batna</p></div></div>
         <p class="lead-in">The national operator's maintenance centre that supervises the copper and fibre access network serving residential and business subscribers. I explored its operational and business support systems hands-on, and the data they produce.</p>
@@ -197,21 +197,30 @@
   </div>
   <figcaption><span class="fig">Fig. 2</span> The incident pipeline I followed at the CMRA, from equipment alarms to resolution.</figcaption>
 </figure>
+        <h4>Predictive maintenance</h4>
+        <ul>
+          <li>Developed a machine-learning predictive-maintenance model for the fibre access network (GPON, OLT and ONT) that flags connections whose optical signal degrades gradually, before it crosses the alarm threshold that triggers today's reactive maintenance.</li>
+        </ul>
         <h4>Network and field work</h4>
         <ul>
           <li>Took part in fibre-optic operation and maintenance; studied the FTTx evolution from ADSL2+/VDSL2 to GPON and XGS-PON, and the GPON distribution chain (OLT, optical distribution network, 1:8 to 1:32 splitters, ONT).</li>
           <li>Summarised the access-network inventory in my report: 8,008 ADSL2+ and 2,631 VDSL2-vectoring MSANs and 870 GPON OLTs, about 7.6 million lines of capacity.</li>
           <li>Delivered a 20-page internship report.</li>
         </ul>
-        <p class="takeaway">What I took from it: alarm streams, supervision KPIs and inventory data at this scale are exactly the raw material for anomaly detection and predictive maintenance, the kind of industrial data problem I want to work on.</p>
-        <p class="keys entry-stack"><span>OSS / BSS</span><span>CRM data</span><span>Network supervision</span><span>Incident management</span><span>FTTH / GPON</span></p>
+        <p class="takeaway">What I took from it: alarm streams, supervision KPIs and inventory data at this scale are exactly the raw material for anomaly detection and predictive maintenance, the kind of industrial data problem I want to keep working on.</p>
+        <p class="keys entry-stack"><span>Predictive maintenance</span><span>Machine learning</span><span>OSS / BSS</span><span>CRM data</span><span>Network supervision</span><span>Incident management</span><span>FTTH / GPON</span></p>
       </div>
     </li>
     <li id="sonelgaz">
-      <p class="when">July 2025</p>
+      <p class="when">June – July 2025<span>2 months</span></p>
       <div>
-        <div class="entry-head"><span class="logo"><img src="img/logos/sonelgaz.webp" width="160" height="160" alt="Sonelgaz"></span><div><h3>Intern, information systems and IT infrastructure</h3><p class="org">Sonelgaz, IT department, Batna · team of 2</p></div></div>
-        <p class="lead-in">Discovery internship in the IT department of Algeria's national electricity and gas company, whose billing, accounting and remote meter reading all depend on its information systems and network.</p>
+        <div class="entry-head"><span class="logo"><img src="img/logos/sonelgaz.webp" width="160" height="160" alt="Sonelgaz"></span><div><h3>Agentic AI intern, information systems</h3><p class="org">Sonelgaz, IT department, Batna · team of 2</p></div></div>
+        <p class="lead-in">Internship in the IT department of Algeria's national electricity and gas company. I built AI agents that answer employees' questions about its internal information systems, and studied how billing, accounting and remote meter reading depend on those systems and the network.</p>
+        <h4>AI agents over internal documentation</h4>
+        <ul>
+          <li>Developed AI agents with LangChain and Qwen that answer employees' natural-language questions about the company's information systems: GDO Élec and GDO Gaz (commercial management), Maliya (budget), Hissab (accounting), Mounakassa (procurement), NOVA RH (HR), GTC (energy supervision) and Saturn (remote meter reading).</li>
+          <li>Built the retrieval-augmented generation (RAG) part over the internal documentation, manuals and procedures in PDF and Word: text extraction, chunking, embeddings and vector search, so that answers rest on the documents rather than on the model's memory. The agents read documentation only, with no access to live systems.</li>
+        </ul>
         <h4>Information systems and data flows</h4>
         <ul>
           <li>Mapped how a customer's consumption data travels end to end, from remote meter reading to billing, accounting and treasury, and which business applications own each step (GDO Élec, GDO Gaz, Hissab, Maliya, NOVA RH, Saturn).</li>
@@ -273,7 +282,7 @@
 <div class="row"><span>Silent failure, default timers (hello 10 / dead 40)</span><span class="track" aria-hidden="true"><span class="fill" style="width:91.5%"></span></span><span class="val">36.6 s</span></div>
 <div class="row hl"><span>Silent failure, tuned timers (hello 1 / dead 3)</span><span class="track" aria-hidden="true"><span class="fill" style="width:7.5%"></span></span><span class="val">3.0 s</span></div>
 </div>
-        <p class="keys entry-stack"><span>PostgreSQL</span><span>Data warehouse</span><span>Master data</span><span>Kafka (design)</span><span>APIs / ESB</span><span>Linux</span><span>OSPF</span></p>
+        <p class="keys entry-stack"><span>AI agents</span><span>LangChain</span><span>Qwen</span><span>RAG</span><span>PostgreSQL</span><span>Data warehouse</span><span>Master data</span><span>Kafka (design)</span><span>APIs / ESB</span><span>Linux</span><span>OSPF</span></p>
       </div>
     </li>
   </ol>
