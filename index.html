@@ -42,7 +42,7 @@
     <p class="kicker">AI and data engineer · M2 Data, Knowledge and Hybrid AI, Université Paris-Saclay</p>
     <h1 id="name">Djoud El&nbsp;Hak Belkhir</h1>
     <p class="standfirst">I build AI systems from data to production: LLM applications with retrieval (RAG) and agents, machine learning and computer vision models, and the data pipelines, evaluation and deployment around them, on GPUs, ordinary CPUs or phones.</p>
-    <p class="intro-more">Six months of applied research at CERIST, a single-author research paper, and six documented projects, most with public code. I measure what each design choice is worth before I keep it.</p>
+    <p class="intro-more">Six months of applied research at CERIST, two single-author research papers, and seven documented projects, most with public code. I measure what each design choice is worth before I keep it.</p>
     <ul class="spec-links">
       <li><a href="mailto:djoudelhak@gmail.com">djoudelhak@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/djoud-el-hak-belkhir-055977223/" rel="noopener">LinkedIn</a></li>
@@ -288,11 +288,12 @@
   </div>
   <ol class="index wrap" aria-label="Case studies">
     <li><a href="projects/spermnet.html"><span class="index-n">2.1</span><span class="index-t">SpermNet and the Andrology Console</span><span class="index-d">Vision, medical AI</span><span class="index-y">2025–26</span></a></li>
-    <li><a href="projects/oge.html"><span class="index-n">2.2</span><span class="index-t">On-premise GenAI platform for flight software</span><span class="index-d">LLMs, RAG, agents</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/kd-vlm.html"><span class="index-n">2.3</span><span class="index-t">Feature distillation of a vision-language model</span><span class="index-d">Model compression</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/trashgo.html"><span class="index-n">2.4</span><span class="index-t">ViT-RealWaste and TrashGo</span><span class="index-d">Vision, on-device</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/dz-tabib.html"><span class="index-n">2.5</span><span class="index-t">DZ-Tabib</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
-    <li><a href="projects/autocare.html"><span class="index-n">2.6</span><span class="index-t">AutoCare</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
+    <li><a href="projects/aerotrace.html"><span class="index-n">2.2</span><span class="index-t">AeroTrace, answers from airworthiness rules</span><span class="index-d">LLMs, RAG, cloud</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/oge.html"><span class="index-n">2.3</span><span class="index-t">On-premise GenAI platform for flight software</span><span class="index-d">LLMs, RAG, agents</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/kd-vlm.html"><span class="index-n">2.4</span><span class="index-t">Feature distillation of a vision-language model</span><span class="index-d">Model compression</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/trashgo.html"><span class="index-n">2.5</span><span class="index-t">ViT-RealWaste and TrashGo</span><span class="index-d">Vision, on-device</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/dz-tabib.html"><span class="index-n">2.6</span><span class="index-t">DZ-Tabib</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
+    <li><a href="projects/autocare.html"><span class="index-n">2.7</span><span class="index-t">AutoCare</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
   </ol>
 
   <article class="summary wrap" id="p-spermnet" aria-labelledby="p-spermnet-t">
@@ -308,8 +309,21 @@
     </div>
   </article>
 
-  <article class="summary wrap" id="p-oge" aria-labelledby="p-oge-t">
+  <article class="summary wrap" id="p-aerotrace" aria-labelledby="p-aerotrace-t">
     <p class="summary-n">2.2</p>
+    <div class="summary-body">
+      <div class="summary-text">
+        <h3 id="p-aerotrace-t"><a href="projects/aerotrace.html">AeroTrace, verifiable answers from airworthiness rules</a></h3>
+        <p>A RAG system for aircraft certification that cites the exact paragraph, refuses when the rules are silent and follows the impact of a change. A test frozen in advance showed that my first design was worse than plain RAG; the paper explains why. Live on Azure, with private documents, an agent and an offline mode.</p>
+        <p class="keys"><span><b>149</b> frozen test questions</span> <span><b>91%</b> right paragraph in the first five</span> <span><b>1,914</b> citations followed</span></p>
+        <p><a class="more-link" href="projects/aerotrace.html">Read the case study</a></p>
+      </div>
+      <figure class="plate"><a href="projects/aerotrace.html"><img src="img/aerotrace-ask.webp" width="1382" height="864" loading="lazy" alt="AeroTrace answer with its source and the aircraft zone concerned."></a></figure>
+    </div>
+  </article>
+
+  <article class="summary wrap" id="p-oge" aria-labelledby="p-oge-t">
+    <p class="summary-n">2.3</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-oge-t"><a href="projects/oge.html">On-premise GenAI platform for flight software</a></h3>
@@ -322,7 +336,7 @@
   </article>
 
   <article class="summary wrap" id="p-kd" aria-labelledby="p-kd-t">
-    <p class="summary-n">2.3</p>
+    <p class="summary-n">2.4</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-kd-t"><a href="projects/kd-vlm.html">Feature distillation of a vision-language model</a></h3>
@@ -339,7 +353,7 @@
   </article>
 
   <article class="summary wrap" id="p-trashgo" aria-labelledby="p-trashgo-t">
-    <p class="summary-n">2.4</p>
+    <p class="summary-n">2.5</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-trashgo-t"><a href="projects/trashgo.html">ViT-RealWaste and TrashGo</a></h3>
@@ -356,7 +370,7 @@
   </article>
 
   <article class="summary wrap" id="p-dztabib" aria-labelledby="p-dztabib-t">
-    <p class="summary-n">2.5</p>
+    <p class="summary-n">2.6</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-dztabib-t"><a href="projects/dz-tabib.html">DZ-Tabib</a></h3>
@@ -369,7 +383,7 @@
   </article>
 
   <article class="summary wrap" id="p-autocare" aria-labelledby="p-autocare-t">
-    <p class="summary-n">2.6</p>
+    <p class="summary-n">2.7</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-autocare-t"><a href="projects/autocare.html">AutoCare</a></h3>

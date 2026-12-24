@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AeroTrace, Djoud El Hak Belkhir</title>
+<meta name="description" content="Questions answered from the airworthiness regulations with the exact paragraph, a refusal when the rules are silent, and change impact analysis. Tested on 149 frozen questions, live on Azure.">
+<meta property="og:title" content="AeroTrace, Djoud El Hak Belkhir">
+<meta property="og:description" content="Questions answered from the airworthiness regulations with the exact paragraph, a refusal when the rules are silent, and change impact analysis. Tested on 149 frozen questions, live on Azure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://djihad-elhak.github.io/projects/aerotrace.html">
+<meta property="og:image" content="https://djihad-elhak.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="masthead-name" href="../#top">Djoud El Hak Belkhir</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#work">Projects</a></li>
+        <li><a href="../#education">Education</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="masthead-meta">Case study 2.3</p>
+  </div>
+</header>
+
+<main id="main">
+<header class="page-head wrap">
+  <p class="crumbs"><a href="../#work">Selected work</a><span aria-hidden="true">/</span><span>2.2</span></p>
+  <div class="title-row"><h1>AeroTrace, verifiable answers from airworthiness rules</h1></div>
+  <p class="standfirst">An assistant for aircraft certification: it answers from the regulations with the exact paragraph, refuses when the rules are silent, and lists what to check again when a rule changes. Measured on questions frozen in advance, and live on Azure.</p>
+  <dl class="factsheet">
+  <div><dt>Context</dt><dd>Personal research project</dd></div>
+  <div><dt>Period</dt><dd>2026</dd></div>
+  <div><dt>Output</dt><dd><a href="https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/">Live site</a>, <a href="https://github.com/djihad-elhak/aerotrace">code</a>, <a href="../papers/aerotrace.pdf">7-page paper</a></dd></div>
+  <div><dt>Stack</dt><dd>Python, LangGraph, FastAPI, PostgreSQL, React, vLLM, Docker, Kubernetes, Terraform, Azure, MLflow</dd></div>
+</dl>
+</header>
+
+<div class="wrap">
+<figure class="plate">
+  <a href="../img/aerotrace-ask.webp"><img src="../img/aerotrace-ask.webp" width="1382" height="864" alt="Ask page: a question about bird strike, a checked answer citing § 25.631, the passages with their scores and an aircraft with the tail marked."></a>
+  <figcaption><span class="fig">Fig. 1</span> A checked answer, its source and the zone of the aircraft it concerns. <a href="https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/">Open the live site</a> (it sleeps when unused, so the first page can take a moment).</figcaption>
+</figure>
+</div>
+
+<section class="chapter wrap" aria-labelledby="c01">
+  <div class="section-head">
+    <p class="label">01</p>
+    <h2 id="c01">The problem</h2>
+  </div>
+  <div class="chapter-body">
+
+<p>An engineer who certifies an aircraft works against thousands of short rules. A question such as <em>how long must the emergency lights work?</em> needs three things: the number, the exact paragraph that sets it, and the certainty that a rule for another kind of aircraft was not used instead. When the rules do not contain the answer, the only useful reply is to say so.</p>
+<p>The same engineer has a second problem. When one paragraph changes, which other rules, requirements and tests must be looked at again?</p>
+<p>AeroTrace does both on the US airworthiness regulations (14 CFR parts 1 and 21 to 45), which are public. I chose them because they have the same shape as the documents an aircraft maker keeps private: numbered, nested and full of references to each other.</p>
+<p class="pull">Letting the model refuse mattered more than checking what it wrote. My first design lost to plain RAG on a test I had frozen in advance, and that is how I found out.</p>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c02">
+  <div class="section-head">
+    <p class="label">02</p>
+    <h2 id="c02">Architecture</h2>
+  </div>
+  <div class="chapter-body">
+
+<figure class="diagram">
+  <div class="scroll" tabindex="0" role="region" aria-label="How AeroTrace answers and follows a change, scrolls sideways on small screens">
+    <svg viewBox="0 0 1140 366" role="img" aria-labelledby="dg7-t">
+      <title id="dg7-t">How AeroTrace answers and follows a change</title>
+      <defs><marker id="dg7-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="dg-box" x="10" y="56" width="106" height="60" rx="2"/>
+<text class="dg-t" x="20" y="76">Question</text>
+<text class="dg-s" x="20" y="93">plain words</text>
+<rect class="dg-box" x="136" y="56" width="130" height="60" rx="2"/>
+<text class="dg-t" x="146" y="76">Routing</text>
+<text class="dg-s" x="146" y="93">by aircraft type</text>
+<rect class="dg-box" x="296" y="14" width="130" height="56" rx="2"/>
+<text class="dg-t" x="306" y="34">BM25</text>
+<text class="dg-s" x="306" y="51">50 best</text>
+<rect class="dg-box" x="296" y="98" width="130" height="56" rx="2"/>
+<text class="dg-t" x="306" y="118">Embeddings</text>
+<text class="dg-s" x="306" y="135">50 best</text>
+<rect class="dg-box" x="456" y="56" width="120" height="60" rx="2"/>
+<text class="dg-t" x="466" y="76">Rank fusion</text>
+<text class="dg-s" x="466" y="93">words + meaning</text>
+<rect class="dg-box" x="600" y="56" width="140" height="60" rx="2"/>
+<text class="dg-t" x="610" y="76">Cross-encoder</text>
+<text class="dg-s" x="610" y="93">reads 30, keeps 5</text>
+<rect class="dg-box mark" x="764" y="48" width="150" height="76" rx="2"/>
+<text class="dg-t" x="774" y="68">Language model</text>
+<text class="dg-s" x="774" y="85">0 to 3 claims,</text>
+<text class="dg-s" x="774" y="99">each with a source</text>
+<rect class="dg-box dark" x="938" y="48" width="192" height="76" rx="2"/>
+<text class="dg-t on-dark" x="948" y="68">Claim checks</text>
+<text class="dg-s on-dark-s" x="948" y="85">source, numbers, words,</text>
+<text class="dg-s on-dark-s" x="948" y="99">negation, relevance</text>
+<polyline class="dg-e" points="117,86 135,86" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="267,86 281,86 281,42 295,42" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="267,86 281,86 281,126 295,126" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="427,42 441,42 441,80 455,80" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="427,126 441,126 441,92 455,92" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="577,86 599,86" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="741,86 763,86" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="915,86 937,86" marker-end="url(#dg7-a)"/>
+<rect class="dg-box" x="850" y="186" width="134" height="60" rx="2"/>
+<text class="dg-t" x="860" y="206">Answer</text>
+<text class="dg-s" x="860" y="223">official text</text>
+<rect class="dg-box" x="1000" y="186" width="130" height="60" rx="2"/>
+<text class="dg-t" x="1010" y="206">Refusal</text>
+<text class="dg-s" x="1010" y="223">with a reason</text>
+<polyline class="dg-e" points="960,125 960,185" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="1065,125 1065,185" marker-end="url(#dg7-a)"/>
+<rect class="dg-box soft" x="10" y="196" width="120" height="60" rx="2"/>
+<text class="dg-t" x="20" y="216">14 CFR text</text>
+<text class="dg-s" x="20" y="233">1,369 sections</text>
+<rect class="dg-box" x="156" y="196" width="114" height="60" rx="2"/>
+<text class="dg-t" x="166" y="216">Parser</text>
+<text class="dg-s" x="166" y="233">legal hierarchy</text>
+<rect class="dg-box" x="296" y="196" width="130" height="60" rx="2"/>
+<text class="dg-t" x="306" y="216">Passages</text>
+<text class="dg-s" x="306" y="233">3,654</text>
+<rect class="dg-box soft" x="456" y="196" width="190" height="60" rx="2"/>
+<text class="dg-t" x="466" y="216">Private documents</text>
+<text class="dg-s" x="466" y="233">only those you may read</text>
+<polyline class="dg-e" points="131,226 155,226" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="271,226 295,226" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="361,195 361,155" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="455,226 427,226" marker-end="url(#dg7-a)"/>
+<rect class="dg-box" x="296" y="296" width="130" height="60" rx="2"/>
+<text class="dg-t" x="306" y="316">Citation graph</text>
+<text class="dg-s" x="306" y="333">1,914 links</text>
+<rect class="dg-box" x="456" y="296" width="250" height="60" rx="2"/>
+<text class="dg-t" x="466" y="316">Change impact</text>
+<text class="dg-s" x="466" y="333">citing, indirect, similar, tests</text>
+<rect class="dg-box soft" x="736" y="296" width="150" height="60" rx="2"/>
+<text class="dg-t" x="746" y="316">Changed rule</text>
+<text class="dg-s" x="746" y="333">one paragraph</text>
+<polyline class="dg-e" points="213,257 213,326 295,326" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="427,326 455,326" marker-end="url(#dg7-a)"/>
+<polyline class="dg-e" points="735,326 707,326" marker-end="url(#dg7-a)"/>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig">Fig. 2</span> The two paths. Only the red box writes text; the other steps are rules or fixed scoring models, so they give the same result every time.</figcaption>
+</figure>
+<ul class="ticks">
+  <li><b>Text:</b> a parser rebuilds the legal hierarchy, so a passage is a paragraph with its address, such as § 25.812(i), and the opening words of its parents.</li>
+  <li><b>Retrieval:</b> BM25 and sentence embeddings are merged by reciprocal rank fusion, then a cross-encoder reads 30 passages and keeps five. About 1.5 s on two CPU cores.</li>
+  <li><b>Generation:</b> the model returns at most three claims, each tied to a passage it was given. An empty list is a valid reply.</li>
+  <li><b>Checks:</b> six rules test each claim against its source. A claim that fails is struck through and shown with the reason.</li>
+  <li><b>Change impact:</b> paragraphs that cite the changed one, paragraphs that cite those, then sections with similar text but no citation, then the test sheets linked to any of them.</li>
+  <li><b>Private documents:</b> access rights are applied before the search, so a file you may not read is never scored, counted or sent to a model.</li>
+  <li><b>Agent:</b> a LangGraph state machine with four read-only tools and at most six steps. Text returned by a tool is evidence, never an instruction, and a person approves the report.</li>
+</ul>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c03">
+  <div class="section-head">
+    <p class="label">03</p>
+    <h2 id="c03">Results</h2>
+  </div>
+  <div class="chapter-body">
+
+<h3>Finding the right paragraph</h3>
+<p>Word search and meaning search fail on different questions, so their fusion works better than either. Reading the aircraft type in the question then removes most confusions between airplanes and rotorcraft.</p>
+<div class="table-scroll" tabindex="0"><table class="results wide">
+<caption>Right paragraph found, 56 questions</caption>
+<thead><tr><th scope="col">Step added</th><th scope="col">First</th><th scope="col">In the first five</th></tr></thead>
+<tbody>
+<tr><th scope="row">BM25 alone</th><td>52%</td><td>84%</td></tr>
+<tr><th scope="row">Embeddings alone</th><td>45%</td><td>84%</td></tr>
+<tr><th scope="row">Fusion of both</th><td>61%</td><td>91%</td></tr>
+<tr><th scope="row">+ cross-encoder</th><td>59%</td><td>89%</td></tr>
+<tr class="hl"><th scope="row">+ routing by aircraft type</th><td>68%</td><td>91%</td></tr>
+</tbody></table></div>
+<h3>The test that my design lost</h3>
+<p>On a first set of 76 questions the system looked perfect: 49 of 56 correct and no false answer on 20 traps. I did not trust it, because the traps were easy and plain RAG had not been told it could refuse. So I prepared 149 harder questions, 60 of them without an answer, and froze the questions, the prompts and the analysis plan before any model saw them.</p>
+<div class="bars" role="group" aria-label="Unanswerable questions answered anyway, of 60 (95% CI)">
+<p class="bars-title">Unanswerable questions answered anyway, of 60 (95% CI)</p>
+<div class="row"><span>Best passage, no model</span><span class="track" aria-hidden="true"><span class="fill" style="width:59.3%"></span><span class="ci" style="left:38.1%;width:48.6%"></span></span><span class="val">16 / 60</span></div>
+<div class="row"><span>First design</span><span class="track" aria-hidden="true"><span class="fill" style="width:59.3%"></span><span class="ci" style="left:38.1%;width:48.6%"></span></span><span class="val">16 / 60</span></div>
+<div class="row"><span>Second design</span><span class="track" aria-hidden="true"><span class="fill" style="width:63.0%"></span><span class="ci" style="left:41.1%;width:49.5%"></span></span><span class="val">17 / 60</span></div>
+<div class="row"><span>Claims only</span><span class="track" aria-hidden="true"><span class="fill" style="width:25.9%"></span><span class="ci" style="left:12.8%;width:36.5%"></span></span><span class="val">7 / 60</span></div>
+<div class="row"><span>Plain RAG, may refuse</span><span class="track" aria-hidden="true"><span class="fill" style="width:18.5%"></span><span class="ci" style="left:8.0%;width:32.1%"></span></span><span class="val">5 / 60</span></div>
+<div class="row hl"><span>Corrected design*</span><span class="track" aria-hidden="true"><span class="fill" style="width:14.8%"></span><span class="ci" style="left:5.8%;width:29.6%"></span></span><span class="val">4 / 60</span></div>
+<p class="note">Lower is better. * The correction was designed after seeing these results and scored on the outputs saved during the test. It is a hint, not a confirmation.</p>
+</div>
+<p>The first design refuses when the best passage scores too low. The second answers if a claim survives the checks and otherwise still shows the closest passage. The third shows surviving claims only. With Qwen3-8B, every system answered 80 to 83 of the 89 real questions correctly, so the difference is in the traps. The first design answered 16 of the 60 and plain RAG 5 (exact McNemar with Holm correction, p = 0.021).</p>
+<h3>Why it lost</h3>
+<ul class="ticks">
+  <li><b>Showing a passage is answering.</b> Of the 17 false answers of the second design, 10 contained no claim at all. The checks had removed everything and the page then showed the closest paragraph, which a reader takes for the answer.</li>
+  <li><b>The prompt did not allow silence.</b> With one more sentence, <em>if the passages do not answer the question, return no claims</em>, the same model wrote claims for only 5 of the 60 traps, before any check.</li>
+  <li><b>The checks add little with this model.</b> They deleted 14 of 115 claims: one false answer fewer, three correct answers lost. I cannot show that they reduce errors. They do give a reason for each deleted sentence, and they help a weak model: offline, a 0.6B model went from 4 false answers to 0, and from 20 correct answers to 16.</li>
+</ul>
+<h3>Following a change</h3>
+<p>To test the suggestions I hid the citations written by the regulator and asked the system to find the linked sections again. A simple rule, BM25 with sections of the same part first, found 54% of them in ten suggestions, against 49% for a model I had trained for the task. I deployed the simple rule. On sections really amended together by the FAA (188 amendments) it also finds 54%.</p>
+<div class="table-scroll" tabindex="0"><table class="results wide">
+<caption>Other measurements</caption>
+<thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Items to review when citations are followed by paragraph, not by section</th><td>28% fewer</td></tr>
+<tr><th scope="row">Right requirement among three suggestions for a test (25 tests of a public rail project)</th><td>92%</td></tr>
+<tr><th scope="row">Agent tasks passed with the smallest model (0.6B)</th><td>14 of 24</td></tr>
+<tr><th scope="row">Failed requests while the site is updated</th><td>0 of 11,947</td></tr>
+<tr><th scope="row">Ways out to the internet left open in offline mode</th><td>0 of 5</td></tr>
+</tbody></table></div>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c04">
+  <div class="section-head">
+    <p class="label">04</p>
+    <h2 id="c04">The website</h2>
+  </div>
+  <div class="chapter-body">
+
+<p>The website is the working tool. An answer shows its source, the scores of the passages, and the zones of the aircraft that the rules concern. Engineers can add their own PDF files, and the site reads requirements, components, tests and anomalies from them and shows what failed, what was never tested and which links are missing. It also holds the experiments of the paper and a blind review page.</p>
+<div class="gallery">
+<figure class="plate">
+  <a href="../img/aerotrace-traceability.webp"><img src="../img/aerotrace-traceability.webp" width="1382" height="864" loading="lazy" alt="Traceability page: rules, components, requirements, tests and anomalies in columns, with a failed requirement selected."></a>
+  <figcaption><span class="fig">Fig. 3</span> Traceability: one failed requirement followed from the rule to the anomaly. The two documents are invented for the demonstration.</figcaption>
+</figure>
+<figure class="plate">
+  <a href="../img/aerotrace-agent.webp"><img src="../img/aerotrace-agent.webp" width="1382" height="864" loading="lazy" alt="Agent page: the steps of the agent and a report that compares two bird strike rules."></a>
+  <figcaption><span class="fig">Fig. 4</span> The agent compares two bird strike rules and lists the paragraphs it opened.</figcaption>
+</figure>
+<figure class="plate">
+  <a href="../img/aerotrace-home.webp"><img src="../img/aerotrace-home.webp" width="1382" height="864" loading="lazy" alt="Start page of AeroTrace with an aircraft seen from above and example questions."></a>
+  <figcaption><span class="fig">Fig. 5</span> The start page.</figcaption>
+</figure>
+<figure class="plate">
+  <a href="../img/aerotrace-dark.webp"><img src="../img/aerotrace-dark.webp" width="1382" height="864" loading="lazy" alt="The same bird strike answer in the dark theme."></a>
+  <figcaption><span class="fig">Fig. 6</span> The dark theme.</figcaption>
+</figure>
+</div>
+<p class="links-row"><a href="https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/">Live site</a><a href="https://github.com/djihad-elhak/aerotrace">Code</a><a href="../papers/aerotrace.pdf">Paper (7 pages)</a></p>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c05">
+  <div class="section-head">
+    <p class="label">05</p>
+    <h2 id="c05">Deployment</h2>
+  </div>
+  <div class="chapter-body">
+
+<figure class="diagram">
+  <div class="scroll" tabindex="0" role="region" aria-label="Deployment of AeroTrace, scrolls sideways on small screens">
+    <svg viewBox="0 0 1140 360" role="img" aria-labelledby="dg8-t">
+      <title id="dg8-t">Deployment of AeroTrace</title>
+      <defs><marker id="dg8-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="dg-group" x="8" y="24" width="1124" height="92" rx="3"/><text class="dg-g" x="16" y="18">public version · live</text>
+<rect class="dg-box soft" x="22" y="36" width="208" height="66" rx="2"/>
+<text class="dg-t" x="32" y="56">Push</text>
+<text class="dg-s" x="32" y="73">GitHub</text>
+<rect class="dg-box" x="244" y="36" width="208" height="66" rx="2"/>
+<text class="dg-t" x="254" y="56">Tests</text>
+<text class="dg-s" x="254" y="73">213 tests, types,</text>
+<text class="dg-s" x="254" y="87">accuracy gate</text>
+<polyline class="dg-e" points="231,69 243,69" marker-end="url(#dg8-a)"/>
+<rect class="dg-box" x="466" y="36" width="208" height="66" rx="2"/>
+<text class="dg-t" x="476" y="56">Images</text>
+<text class="dg-s" x="476" y="73">scanned, signed in</text>
+<text class="dg-s" x="476" y="87">GitHub registry</text>
+<polyline class="dg-e" points="453,69 465,69" marker-end="url(#dg8-a)"/>
+<rect class="dg-box mark" x="688" y="36" width="208" height="66" rx="2"/>
+<text class="dg-t" x="698" y="56">Deploy</text>
+<text class="dg-s" x="698" y="73">Azure Container Apps</text>
+<text class="dg-s" x="698" y="87">no stored password</text>
+<polyline class="dg-e" points="675,69 687,69" marker-end="url(#dg8-a)"/>
+<rect class="dg-box" x="910" y="36" width="208" height="66" rx="2"/>
+<text class="dg-t" x="920" y="56">Live checks</text>
+<text class="dg-s" x="920" y="73">health, sign-in,</text>
+<text class="dg-s" x="920" y="87">a real question</text>
+<polyline class="dg-e" points="897,69 909,69" marker-end="url(#dg8-a)"/>
+<rect class="dg-group" x="190" y="152" width="772" height="196" rx="3"/><text class="dg-g" x="198" y="146">platform for private documents · private network · tested on a local cluster, not yet on Azure</text>
+<rect class="dg-box soft" x="8" y="176" width="150" height="60" rx="2"/>
+<text class="dg-t" x="18" y="196">Internet</text>
+<text class="dg-s" x="18" y="213">HTTPS only</text>
+<rect class="dg-box" x="212" y="176" width="170" height="60" rx="2"/>
+<text class="dg-t" x="222" y="196">HTTPS proxy</text>
+<text class="dg-s" x="222" y="213">the only public part</text>
+<rect class="dg-box dark" x="422" y="176" width="200" height="60" rx="2"/>
+<text class="dg-t on-dark" x="432" y="196">Website</text>
+<text class="dg-s on-dark-s" x="432" y="213">2 copies on 2 machines</text>
+<rect class="dg-box" x="740" y="166" width="200" height="56" rx="2"/>
+<text class="dg-t" x="750" y="186">PostgreSQL</text>
+<text class="dg-s" x="750" y="203">no public address</text>
+<rect class="dg-box" x="740" y="234" width="200" height="46" rx="2"/>
+<text class="dg-t" x="750" y="254">Key Vault</text>
+<rect class="dg-box soft" x="8" y="286" width="150" height="50" rx="2"/>
+<text class="dg-t" x="18" y="306">Engineer</text>
+<rect class="dg-box" x="212" y="286" width="250" height="50" rx="2"/>
+<text class="dg-t" x="222" y="306">Azure checks and records</text>
+<rect class="dg-box" x="502" y="286" width="190" height="50" rx="2"/>
+<text class="dg-t" x="512" y="306">Cluster control</text>
+<polyline class="dg-e" points="159,206 211,206" marker-end="url(#dg8-a)"/>
+<polyline class="dg-e" points="383,206 421,206" marker-end="url(#dg8-a)"/>
+<polyline class="dg-e" points="623,196 739,196" marker-end="url(#dg8-a)"/>
+<text class="dg-l" x="681" y="189" text-anchor="middle">short-lived token</text>
+<polyline class="dg-e" points="623,218 650,218 650,257 739,257" marker-end="url(#dg8-a)"/>
+<polyline class="dg-e" points="159,311 211,311" marker-end="url(#dg8-a)"/>
+<polyline class="dg-e" points="463,311 501,311" marker-end="url(#dg8-a)"/>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig">Fig. 7</span> Every push goes through the top row without a manual step. The lower platform keeps the database, the keys and the control of the cluster off the internet.</figcaption>
+</figure>
+<ul class="ticks">
+  <li><b>Stack:</b> FastAPI, PostgreSQL and React, built as containers and described in Terraform.</li>
+  <li><b>Quality gate:</b> a push that lowers the measured accuracy does not go out. Results are tracked with MLflow, and the service is watched with Prometheus and Grafana.</li>
+  <li><b>Offline mode:</b> the model runs inside a Kubernetes cluster and the network rules close every way out. A guard holds each program back until the rules are active, because new containers could reach the internet for up to 0.9 s.</li>
+  <li><b>Private platform:</b> the website proves its identity with a short-lived token instead of a password, and its database account cannot rewrite the activity log. A program inside the cluster tries ten attacks. All ten are refused, and two succeed when I remove the network rules, so the program does detect a hole.</li>
+</ul>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c06">
+  <div class="section-head">
+    <p class="label">06</p>
+    <h2 id="c06">Limits</h2>
+  </div>
+  <div class="chapter-body">
+
+<ul class="ticks">
+  <li>The corrected design still needs new questions. I do not present 4 of 60 as its error rate.</li>
+  <li>The questions were written and reviewed with an AI assistant, not by an aviation expert, and one model was run once on the final test.</li>
+  <li>The checks compare words and numbers, not meaning. A sentence can reuse the right words and still turn a rule around.</li>
+  <li>The appendices of the regulations are missing from the source, and three of the four remaining false answers come from there.</li>
+  <li>The private platform is written and tested on a local cluster. It has not run on Azure yet; the public site has.</li>
+  <li>AeroTrace is a research tool, not a means of compliance.</li>
+</ul>
+
+  </div>
+</section>
+
+<nav class="pager wrap" aria-label="Other projects"><a class="prev" href="spermnet.html"><span>← Previous</span><b>SpermNet and the Andrology Console</b></a><a class="next" href="oge.html"><span>Next →</span><b>On-premise GenAI platform</b></a></nav>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <p class="contact-line">For an internship from February 2027, write to <a href="mailto:djoudelhak@gmail.com">djoudelhak@gmail.com</a>. I answer in French or English.</p>
+    <ul class="contact-links">
+      <li><a href="https://www.linkedin.com/in/djoud-el-hak-belkhir-055977223/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/djihad-elhak" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.kaggle.com/djihadelhakbelkhir" rel="noopener">Kaggle</a></li>
+    </ul>
+    <p class="colophon">Set in Newsreader and IBM Plex. No cookies, no tracking.</p>
+  </div>
+</footer>
+
+</body>
+</html>
