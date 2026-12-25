@@ -42,7 +42,7 @@
     <p class="kicker">AI and data engineer · M2 Data, Knowledge and Hybrid AI, Université Paris-Saclay</p>
     <h1 id="name">Djoud El&nbsp;Hak Belkhir</h1>
     <p class="standfirst">I build AI systems from data to production: LLM applications with retrieval (RAG) and agents, machine learning and computer vision models, and the data pipelines, evaluation and deployment around them, on GPUs, ordinary CPUs or phones.</p>
-    <p class="intro-more">Six months of applied research at CERIST, two single-author research papers, and seven documented projects, most with public code. I measure what each design choice is worth before I keep it.</p>
+    <p class="intro-more">Six months of applied research at CERIST, three single-author research papers, and eight documented projects, most with public code. I measure what each design choice is worth before I keep it.</p>
     <ul class="spec-links">
       <li><a href="mailto:djoudelhak@gmail.com">djoudelhak@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/djoud-el-hak-belkhir-055977223/" rel="noopener">LinkedIn</a></li>
@@ -289,11 +289,12 @@
   <ol class="index wrap" aria-label="Case studies">
     <li><a href="projects/spermnet.html"><span class="index-n">2.1</span><span class="index-t">SpermNet and the Andrology Console</span><span class="index-d">Vision, medical AI</span><span class="index-y">2025–26</span></a></li>
     <li><a href="projects/aerotrace.html"><span class="index-n">2.2</span><span class="index-t">AeroTrace, answers from airworthiness rules</span><span class="index-d">LLMs, RAG, cloud</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/oge.html"><span class="index-n">2.3</span><span class="index-t">On-premise GenAI platform for flight software</span><span class="index-d">LLMs, RAG, agents</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/kd-vlm.html"><span class="index-n">2.4</span><span class="index-t">Feature distillation of a vision-language model</span><span class="index-d">Model compression</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/trashgo.html"><span class="index-n">2.5</span><span class="index-t">ViT-RealWaste and TrashGo</span><span class="index-d">Vision, on-device</span><span class="index-y">2026</span></a></li>
-    <li><a href="projects/dz-tabib.html"><span class="index-n">2.6</span><span class="index-t">DZ-Tabib</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
-    <li><a href="projects/autocare.html"><span class="index-n">2.7</span><span class="index-t">AutoCare</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
+    <li><a href="projects/football-3d.html"><span class="index-n">2.3</span><span class="index-t">Football 3D, a match rebuilt from six cameras</span><span class="index-d">Vision, 3D</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/oge.html"><span class="index-n">2.4</span><span class="index-t">On-premise GenAI platform for flight software</span><span class="index-d">LLMs, RAG, agents</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/kd-vlm.html"><span class="index-n">2.5</span><span class="index-t">Feature distillation of a vision-language model</span><span class="index-d">Model compression</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/trashgo.html"><span class="index-n">2.6</span><span class="index-t">ViT-RealWaste and TrashGo</span><span class="index-d">Vision, on-device</span><span class="index-y">2026</span></a></li>
+    <li><a href="projects/dz-tabib.html"><span class="index-n">2.7</span><span class="index-t">DZ-Tabib</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
+    <li><a href="projects/autocare.html"><span class="index-n">2.8</span><span class="index-t">AutoCare</span><span class="index-d">Backend, web</span><span class="index-y"></span></a></li>
   </ol>
 
   <article class="summary wrap" id="p-spermnet" aria-labelledby="p-spermnet-t">
@@ -322,8 +323,28 @@
     </div>
   </article>
 
-  <article class="summary wrap" id="p-oge" aria-labelledby="p-oge-t">
+  <article class="summary wrap" id="p-football" aria-labelledby="p-football-t">
     <p class="summary-n">2.3</p>
+    <div class="summary-body">
+      <div class="summary-text">
+        <h3 id="p-football-t"><a href="projects/football-3d.html">Football 3D, a match rebuilt from six cameras</a></h3>
+        <p>Six fixed cameras become full 3D players, a 3D ball that follows physics, and match statistics. The system corrects the cameras, finds each touch and bounce, and fits a body that meets the ball only when it was really touched.</p>
+        <p class="keys"><span><b>8.9 cm</b> median error in hidden views, from 13.0</span> <span><b>12.7 cm</b> vs 22.5 ball error (P90) near kicks</span></p>
+        <p><a class="more-link" href="projects/football-3d.html">Read the case study</a></p>
+        <p><a href="papers/football-3d.pdf">Paper (7 pages)</a></p>
+      </div>
+      <figure class="plate video-plate">
+  <video id="v-foot-home" controls loop muted preload="metadata" playsinline poster="media/football-3d-poster.webp" width="1600" height="900">
+    <source src="media/football-3d.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/football-3d.mp4">Download it (MP4)</a>.
+  </video>
+  <figcaption>Ten seconds of a real match, rebuilt in 3D.</figcaption>
+</figure>
+    </div>
+  </article>
+
+  <article class="summary wrap" id="p-oge" aria-labelledby="p-oge-t">
+    <p class="summary-n">2.4</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-oge-t"><a href="projects/oge.html">On-premise GenAI platform for flight software</a></h3>
@@ -336,7 +357,7 @@
   </article>
 
   <article class="summary wrap" id="p-kd" aria-labelledby="p-kd-t">
-    <p class="summary-n">2.4</p>
+    <p class="summary-n">2.5</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-kd-t"><a href="projects/kd-vlm.html">Feature distillation of a vision-language model</a></h3>
@@ -353,7 +374,7 @@
   </article>
 
   <article class="summary wrap" id="p-trashgo" aria-labelledby="p-trashgo-t">
-    <p class="summary-n">2.5</p>
+    <p class="summary-n">2.6</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-trashgo-t"><a href="projects/trashgo.html">ViT-RealWaste and TrashGo</a></h3>
@@ -370,7 +391,7 @@
   </article>
 
   <article class="summary wrap" id="p-dztabib" aria-labelledby="p-dztabib-t">
-    <p class="summary-n">2.6</p>
+    <p class="summary-n">2.7</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-dztabib-t"><a href="projects/dz-tabib.html">DZ-Tabib</a></h3>
@@ -383,7 +404,7 @@
   </article>
 
   <article class="summary wrap" id="p-autocare" aria-labelledby="p-autocare-t">
-    <p class="summary-n">2.7</p>
+    <p class="summary-n">2.8</p>
     <div class="summary-body">
       <div class="summary-text">
         <h3 id="p-autocare-t"><a href="projects/autocare.html">AutoCare</a></h3>
@@ -436,7 +457,7 @@
   <dl class="skills">
     <dt>Generative AI and LLMs</dt><dd>Retrieval-augmented generation (BM25, dense embeddings, graph-constrained retrieval, rank fusion), LLM agents (LangGraph), Model Context Protocol tools, prompt design, LLM evaluation by execution, self-hosted inference (vLLM, llama.cpp), 4-bit quantization, LoRA fine-tuning, knowledge distillation, Hugging Face</dd>
     <dt>Machine learning and deep learning</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers; supervised learning, transfer learning, Vision Transformers and CNNs, class imbalance, hyperparameter selection, model compression</dd>
-    <dt>Computer vision</dt><dd>OpenCV, object detection (YOLO, CenterNet-style heatmap detectors), multi-object tracking (SORT, DeepSORT, ByteTrack), image classification, video analysis, calibration and metrology</dd>
+    <dt>Computer vision</dt><dd>OpenCV, object detection (YOLO, CenterNet-style heatmap detectors), multi-object tracking (SORT, DeepSORT, ByteTrack), image classification, video analysis, multi-view 3D reconstruction, human pose estimation, calibration and metrology</dd>
     <dt>Data engineering and analytics</dt><dd>Python, SQL, pandas, NumPy; ETL with Talend, data warehousing and OLAP, PostgreSQL, MySQL, Neo4j, SQLite; data curation and validation; data-integration design (master data, event streaming with Kafka, APIs); Matplotlib, Plotly</dd>
     <dt>MLOps and deployment</dt><dd>Docker, Docker Compose, GitHub Actions, Jenkins, ONNX and ONNX Runtime (CPU, mobile), FastAPI, model serving and load testing, GPU capacity planning, on-premise and air-gapped deployment, Linux</dd>
     <dt>Statistics and evaluation</dt><dd>Cross-validation grouped by source, bootstrap confidence intervals, McNemar, Friedman and Holm-corrected tests, calibration (ECE), CKA, retrieval metrics (MAP, MRR, recall@k), tracking metrics (MOTA, IDF1, HOTA)</dd>

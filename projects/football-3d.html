@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football 3D, Djoud El Hak Belkhir</title>
+<meta name="description" content="Six fixed cameras turned into 3D players, a 3D ball and match statistics. Camera correction, ball physics and body contact, measured on hidden camera views. Video and 7-page paper.">
+<meta property="og:title" content="Football 3D, Djoud El Hak Belkhir">
+<meta property="og:description" content="Six fixed cameras turned into 3D players, a 3D ball and match statistics. Camera correction, ball physics and body contact, measured on hidden camera views. Video and 7-page paper.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://djihad-elhak.github.io/projects/football-3d.html">
+<meta property="og:image" content="https://djihad-elhak.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="masthead-name" href="../#top">Djoud El Hak Belkhir</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#work">Projects</a></li>
+        <li><a href="../#education">Education</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="masthead-meta">Case study 2.3</p>
+  </div>
+</header>
+
+<main id="main">
+<header class="page-head wrap">
+  <p class="crumbs"><a href="../#work">Selected work</a><span aria-hidden="true">/</span><span>2.3</span></p>
+  <div class="title-row"><h1>Football 3D, a match rebuilt from six cameras</h1></div>
+  <p class="standfirst">Six fixed cameras film a football match. This system turns their videos into full 3D players, a 3D ball that follows physics, and match statistics. It decides from the path of the ball whether a player really touched it.</p>
+  <dl class="factsheet">
+  <div><dt>Context</dt><dd>Personal research project</dd></div>
+  <div><dt>Period</dt><dd>2026</dd></div>
+  <div><dt>Output</dt><dd><a href="#v-foot">3D video</a>, <a href="../papers/football-3d.pdf">7-page paper</a></dd></div>
+  <div><dt>Stack</dt><dd>Python, PyTorch, YOLO26, RTMPose, ONNX Runtime, OpenCV, SciPy, C</dd></div>
+</dl>
+</header>
+
+<div class="wrap">
+<figure class="plate video-plate">
+  <video id="v-foot" controls loop muted preload="metadata" playsinline poster="../media/football-3d-poster.webp" width="1600" height="900">
+    <source src="../media/football-3d.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="../media/football-3d.mp4">Download it (MP4)</a>.
+  </video>
+  <figcaption><span class="fig">Fig. 1</span> Ten seconds of a real match, rebuilt in 3D and seen from a virtual camera. The poses, the positions and the path of the ball are computed from the six videos.</figcaption>
+</figure>
+</div>
+
+<section class="chapter wrap" aria-labelledby="c01">
+  <div class="section-head">
+    <p class="label">01</p>
+    <h2 id="c01">The problem</h2>
+  </div>
+  <div class="chapter-body">
+
+<p>Most tracking data shows a match as points on a plan of the pitch. A 3D reconstruction also shows how a player strikes the ball, how high it flies and who touched it last, from any angle.</p>
+<ul class="ticks">
+  <li>Players are about 95 pixels tall and the ball about 11 pixels wide.</li>
+  <li>Most of the pitch is seen by only two cameras, which face each other.</li>
+  <li>A small calibration error makes a player jump when he passes from one pair of cameras to the next.</li>
+  <li>A ball that flies past a player often looks like a touch in the image.</li>
+</ul>
+<p class="pull">The same player must stand at the same place in every camera, and the path of the ball can only bend if something touches it. I turned these two facts into constraints.</p>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c02">
+  <div class="section-head">
+    <p class="label">02</p>
+    <h2 id="c02">How it works</h2>
+  </div>
+  <div class="chapter-body">
+
+<figure class="diagram">
+  <div class="scroll" tabindex="0" role="region" aria-label="From six videos to a 3D match, scrolls sideways on small screens">
+    <svg viewBox="0 0 1150 150" role="img" aria-labelledby="dg20-t">
+      <title id="dg20-t">From six videos to a 3D match</title>
+      <defs><marker id="dg20-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="dg-box soft" x="10" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="20" y="56"></text>
+<text class="dg-t" x="20" y="76">Six videos</text>
+<text class="dg-s" x="20" y="94">Full HD, 25 fps</text>
+<text class="dg-s" x="20" y="108">synchronised</text>
+<rect class="dg-box" x="174" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="184" y="56">1</text>
+<text class="dg-t" x="184" y="76">Detection</text>
+<text class="dg-s" x="184" y="94">YOLO26: people, ball</text>
+<text class="dg-s" x="184" y="108">RTMPose: joints</text>
+<rect class="dg-box mark" x="338" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="348" y="56">2</text>
+<text class="dg-t" x="348" y="76">Cameras</text>
+<text class="dg-s" x="348" y="94">fixed with lines,</text>
+<text class="dg-s" x="348" y="108">players, ground</text>
+<rect class="dg-box" x="502" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="512" y="56">3</text>
+<text class="dg-t" x="512" y="76">Tracking</text>
+<text class="dg-s" x="512" y="94">one identity over</text>
+<text class="dg-s" x="512" y="108">all cameras</text>
+<rect class="dg-box mark" x="666" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="676" y="56">4</text>
+<text class="dg-t" x="676" y="76">Ball</text>
+<text class="dg-s" x="676" y="94">gravity between</text>
+<text class="dg-s" x="676" y="108">touches and bounces</text>
+<rect class="dg-box mark" x="830" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="840" y="56">5</text>
+<text class="dg-t" x="840" y="76">Body</text>
+<text class="dg-s" x="840" y="94">30 parameters,</text>
+<text class="dg-s" x="840" y="108">contact with ball</text>
+<rect class="dg-box dark" x="994" y="40" width="146" height="92" rx="2"/>
+<text class="dg-k" x="1004" y="56">6</text>
+<text class="dg-t on-dark" x="1004" y="76">Output</text>
+<text class="dg-s on-dark-s" x="1004" y="94">3D video, report,</text>
+<text class="dg-s on-dark-s" x="1004" y="108">statistics</text>
+<polyline class="dg-e" points="157,86 173,86" marker-end="url(#dg20-a)"/>
+<polyline class="dg-e" points="321,86 337,86" marker-end="url(#dg20-a)"/>
+<polyline class="dg-e" points="485,86 501,86" marker-end="url(#dg20-a)"/>
+<polyline class="dg-e" points="649,86 665,86" marker-end="url(#dg20-a)"/>
+<polyline class="dg-e" points="813,86 829,86" marker-end="url(#dg20-a)"/>
+<polyline class="dg-e" points="977,86 993,86" marker-end="url(#dg20-a)"/>
+    </svg>
+  </div>
+  <figcaption><span class="fig">Fig. 2</span> The pipeline. The detectors are pretrained; the three steps outlined in red are the subject of the paper.</figcaption>
+</figure>
+<ul class="ticks">
+  <li><b>Camera correction:</b> painted lines, players and the ground correct the six published cameras together.</li>
+  <li><b>Ball:</b> dynamic programming finds the moments when the path bends. Gravity explains the path in between, and each event is classified as a touch or a bounce.</li>
+  <li><b>Body:</b> each player is a skeleton with 30 parameters and a skin. The skin must meet the ball at a touch and stay clear of it otherwise, and a planted foot must not slide.</li>
+  <li><b>Computing:</b> the whole pipeline runs offline on a free Kaggle GPU, in resumable chunks.</li>
+</ul>
+<figure class="plate">
+  <a href="../img/football-compare.webp"><img src="../img/football-compare.webp" width="1600" height="507" loading="lazy" alt="Left, a real camera image of a player striking the ball. Right, the 3D reconstruction from the same camera at the same moment."></a>
+  <figcaption><span class="fig">Fig. 3</span> A real camera and the reconstruction drawn through the same camera, at 2.16 s. Real image: ISSIA dataset (D'Orazio et al., 2009), non-commercial research use.</figcaption>
+</figure>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c03">
+  <div class="section-head">
+    <p class="label">03</p>
+    <h2 id="c03">Results</h2>
+  </div>
+  <div class="chapter-body">
+
+<p>There is no motion capture for this match. So I remove one camera of a player before any processing, rebuild him from the other cameras, and compare the result with what the hidden camera saw.</p>
+<div class="table-scroll" tabindex="0"><table class="results wide">
+<caption>Real clip, 10 seconds, 25 people on the pitch</caption>
+<thead><tr><th scope="col"></th><th scope="col">Corrected cameras</th><th scope="col">Published cameras</th></tr></thead>
+<tbody>
+<tr><th scope="row">Different people tracked</th><td>25</td><td>28</td></tr>
+<tr><th scope="row">Error in hidden views, median</th><td>8.9 cm</td><td>13.0 cm</td></tr>
+<tr><th scope="row">Error in hidden views, 90th percentile</th><td>21.7 cm</td><td>40.3 cm</td></tr>
+</tbody></table></div>
+<div class="table-scroll" tabindex="0"><table class="results wide">
+<caption>Error of the 3D ball against annotations</caption>
+<thead><tr><th scope="col"></th><th scope="col">This method</th><th scope="col">Smoothing filter</th></tr></thead>
+<tbody>
+<tr><th scope="row">Median</th><td>6.4 cm</td><td>6.7 cm</td></tr>
+<tr><th scope="row">90th percentile near touches and bounces</th><td>12.7 cm</td><td>22.5 cm</td></tr>
+</tbody></table></div>
+<figure class="plate">
+  <a href="../img/football-ball.webp"><img src="../img/football-ball.webp" width="992" height="459" loading="lazy" alt="Height and speed of the ball over ten seconds, with six touches and seven bounces."></a>
+  <figcaption><span class="fig">Fig. 4</span> Height and speed of the ball. The method finds six touches and seven bounces, and its speed changes at the kick instead of being smoothed over it.</figcaption>
+</figure>
+<p>On a synthetic match, where the truth is known, it finds the 5 touches with no false one, at most 0.04 s off. The body model lowers the mean joint error from 10.6 to 8.4 cm.</p>
+<h3>What helped less</h3>
+<ul class="ticks">
+  <li>On real hidden views, the body model is hardly better than free joints: 8.9 against 9.1 cm. Its clear benefit is plausible motion, with planted feet that slide at 12.0 instead of 67.7 cm/s.</li>
+  <li>Physics leaves the median error of the ball almost unchanged. It helps around the kicks.</li>
+</ul>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c04">
+  <div class="section-head">
+    <p class="label">04</p>
+    <h2 id="c04">Match statistics</h2>
+  </div>
+  <div class="chapter-body">
+
+<p>Once players and ball are in metres, the statistics follow: distance and speed per player, passes with their length and speed, possession, team shape.</p>
+<figure class="plate video-plate">
+  <video id="v-foot-stats" controls loop muted preload="metadata" playsinline poster="../media/football-3d-stats-poster.webp" width="1200" height="926">
+    <source src="../media/football-3d-stats.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="../media/football-3d-stats.mp4">Download it (MP4)</a>.
+  </video>
+  <figcaption><span class="fig">Fig. 5</span> The same ten seconds with live statistics. Numbers are track numbers, not shirt numbers.</figcaption>
+</figure>
+<figure class="plate">
+  <a href="../img/football-report.webp"><img src="../img/football-report.webp" width="1463" height="1600" loading="lazy" alt="Match report: team comparison, passes on the pitch, distance and top speed per player, and a timeline of the kicks."></a>
+  <figcaption><span class="fig">Fig. 6</span> The match report made for the clip.</figcaption>
+</figure>
+<p class="links-row"><a href="../papers/football-3d.pdf">Paper (7 pages)</a></p>
+
+  </div>
+</section>
+<section class="chapter wrap" aria-labelledby="c05">
+  <div class="section-head">
+    <p class="label">05</p>
+    <h2 id="c05">Limits</h2>
+  </div>
+  <div class="chapter-body">
+
+<ul class="ticks">
+  <li>One clip of 10 seconds from one match. I chose the thresholds while looking at this clip, so the numbers may be optimistic.</li>
+  <li>Hidden views measure agreement with a pose detector, not true 3D error.</li>
+  <li>It needs fixed, synchronised and calibrated cameras. It works offline and is not real time.</li>
+  <li>All players share one body shape. Faces, shirt numbers and hands are not reconstructed.</li>
+</ul>
+
+  </div>
+</section>
+
+<nav class="pager wrap" aria-label="Other projects"><a class="prev" href="aerotrace.html"><span>← Previous</span><b>AeroTrace</b></a><a class="next" href="oge.html"><span>Next →</span><b>On-premise GenAI platform</b></a></nav>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <p class="contact-line">For an internship from February 2027, write to <a href="mailto:djoudelhak@gmail.com">djoudelhak@gmail.com</a>. I answer in French or English.</p>
+    <ul class="contact-links">
+      <li><a href="https://www.linkedin.com/in/djoud-el-hak-belkhir-055977223/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/djihad-elhak" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.kaggle.com/djihadelhakbelkhir" rel="noopener">Kaggle</a></li>
+    </ul>
+    <p class="colophon">Set in Newsreader and IBM Plex. No cookies, no tracking.</p>
+  </div>
+</footer>
+
+</body>
+</html>
